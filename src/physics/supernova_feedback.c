@@ -59,8 +59,20 @@ void update_reservoirs_from_sn_feedback(galaxy_t* gal,
   metallicity = calc_metallicity(gal->ColdGas, gal->MetalsColdGas);
 
   gal->ColdGas -= m_reheat;
-  gal->MetalsColdGas -= m_reheat * metallicity;
-  central->MetalsHotGas += m_reheat * metallicity;
+  //gal->MetalsColdGas -= m_reheat * metallicity;
+  //central->MetalsHotGas += m_reheat * metallicity;
+
+  double M_piv = 0.14;  // = 1e10 Msun in code units
+  double alpha = 0.8; // slope-mass dependence
+
+  double f = 0.2 * pow(gal->Mvir / M_piv, -alpha);
+
+  if (f < 0.01) f = 0.01;
+  if (f > 0.99) f = 0.99;
+
+  gal->MetalsColdGas   -= f * m_reheat * metallicity;
+  central->MetalsHotGas += f * m_reheat * metallicity;
+
   central->HotGas += m_reheat;
 
   // If this is a ghost then we don't know what the real ejected mass is as we

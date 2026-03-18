@@ -58,7 +58,10 @@ void prepare_galaxy_for_output(galaxy_t gal, galaxy_output_t* galout, int i_snap
   galout->HotGas = (float)(gal.HotGas);
   galout->MetalsHotGas = (float)(gal.MetalsHotGas);
   galout->ColdGas = (float)(gal.ColdGas);
+  galout->ColdGasAfterCooling = (float)(gal.ColdGasAfterCooling);
+  galout->ColdGasBeforeSF = (float)(gal.ColdGasBeforeSF);
   galout->MetalsColdGas = (float)(gal.MetalsColdGas);
+  galout->MetalsColdGasBeforeSF = (float)(gal.MetalsColdGasBeforeSF);
   galout->H2Frac = (float)(gal.H2Frac);
   galout->H2Mass = (float)(gal.H2Mass);
   galout->HIMass = (float)(gal.HIMass);
@@ -134,7 +137,7 @@ void calc_hdf5_props()
     galaxy_output_t galout;
     int i; // dummy
 
-    h5props->n_props = 49;
+    h5props->n_props = 49+1+2; // 1-aftercooling, 2-beforeSF
 #if USE_MINI_HALOS
     h5props->n_props += 14; // Double check later
 #endif
@@ -314,9 +317,30 @@ void calc_hdf5_props()
     h5props->field_h_conv[i] = "v/h";
     h5props->field_types[i++] = H5T_NATIVE_FLOAT;
 
+    h5props->dst_offsets[i] = HOFFSET(galaxy_output_t, ColdGasAfterCooling);
+    h5props->dst_field_sizes[i] = sizeof(galout.ColdGasAfterCooling);
+    h5props->field_names[i] = "ColdGasAfterCooling";
+    h5props->field_units[i] = "1e10 solMass";
+    h5props->field_h_conv[i] = "v/h";
+    h5props->field_types[i++] = H5T_NATIVE_FLOAT;
+
+    h5props->dst_offsets[i] = HOFFSET(galaxy_output_t, ColdGasBeforeSF);
+    h5props->dst_field_sizes[i] = sizeof(galout.ColdGasBeforeSF);
+    h5props->field_names[i] = "ColdGasBeforeSF";
+    h5props->field_units[i] = "1e10 solMass";
+    h5props->field_h_conv[i] = "v/h";
+    h5props->field_types[i++] = H5T_NATIVE_FLOAT;
+
     h5props->dst_offsets[i] = HOFFSET(galaxy_output_t, MetalsColdGas);
     h5props->dst_field_sizes[i] = sizeof(galout.MetalsColdGas);
     h5props->field_names[i] = "MetalsColdGas";
+    h5props->field_units[i] = "1e10 solMass";
+    h5props->field_h_conv[i] = "v/h";
+    h5props->field_types[i++] = H5T_NATIVE_FLOAT;
+
+    h5props->dst_offsets[i] = HOFFSET(galaxy_output_t, MetalsColdGasBeforeSF);
+    h5props->dst_field_sizes[i] = sizeof(galout.MetalsColdGasBeforeSF);
+    h5props->field_names[i] = "MetalsColdGasBeforeSF";
     h5props->field_units[i] = "1e10 solMass";
     h5props->field_h_conv[i] = "v/h";
     h5props->field_types[i++] = H5T_NATIVE_FLOAT;

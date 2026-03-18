@@ -131,4 +131,5 @@ void cool_gas_onto_galaxy(galaxy_t* gal, double cooling_mass)
   gal->MetalsHotGas -= cooling_metals;
   gal->ColdGas += cooling_mass;
   gal->MetalsColdGas += cooling_metals;
+  gal->ColdGasAfterCooling = gal->ColdGas;
 }

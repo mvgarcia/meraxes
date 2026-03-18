@@ -37,6 +37,9 @@ typedef struct galaxy_output_t
   float HotGas;
   float MetalsHotGas;
   float ColdGas;
+  float ColdGasAfterCooling;
+  float ColdGasBeforeSF;
+  float MetalsColdGasBeforeSF;
   float MetalsColdGas;
   float H2Frac;
   float H2Mass;

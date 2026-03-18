@@ -564,7 +564,10 @@ typedef struct galaxy_t
   double HotGas;
   double MetalsHotGas;
   double ColdGas;
+  double ColdGasBeforeSF;
+  double ColdGasAfterCooling;
   double MetalsColdGas;
+  double MetalsColdGasBeforeSF;
   double H2Frac;
   double H2Mass;
   double HIMass;

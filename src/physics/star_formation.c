@@ -50,6 +50,8 @@ void update_reservoirs_from_sf(galaxy_t* gal, double new_stars, int snapshot, SF
     gal->Sfr += sfr;
     assert(gal->Sfr >= 0);
 
+    gal->ColdGasBeforeSF = gal->ColdGas;
+    gal->MetalsColdGasBeforeSF = gal->MetalsColdGas;
     gal->ColdGas -= new_stars;
     gal->MetalsColdGas -= new_stars * metallicity;
     gal->StellarMass += new_stars;
